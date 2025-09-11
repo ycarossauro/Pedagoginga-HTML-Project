@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +8,52 @@
   <link rel="icon" href="pedagoginga.png">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <header>
-   <img src="pedagoginga.png" alt="Logo Pedagoginga" class="logo">
+    <img src="pedagoginga.png" alt="Logo Pedagoginga" class="logo">
   </header>
 
   <main>
+    <p id="saudacao"></p>
+
+    <script>
+      const hora = new Date().getHours();
+      let mensagem = "";
+
+      if (hora < 12) {
+        mensagem = "Bom dia! Bem-vindo ao Pedagoginga!";
+      } else if (hora < 18) {
+        mensagem = "Boa tarde! Continue estudando!";
+      } else {
+        mensagem = "Boa noite! Nunca é tarde para aprender!";
+      }
+
+      document.getElementById("saudacao").innerText = mensagem;
+    </script>
+
     <section id="sobre-nos">
       <h2>Sobre Nós</h2>
-      <p>O Pedagoginga é uma iniciativa idealizada por estudantes da rede pública e moradores da periferia do Distrito Federal. Desde 2019, ofertamos o nosso Intensivão Pré-enem, impactando de lá pra cá cerca de 287 jovens e adultos que passaram pelo Cursinho através de aulões, oficinas e apoio estudantil.
-Atualmente contamos com uma equipe de mais de 100 voluntários, com uma organização toda pensada para oferecer o melhor em educação de qualidade, incentivo e estrutura para os nossos estudantes.</p>
+      <button onclick="mostrarTexto()">Ver mais</button>
+      <p id="texto" style="display:none;"> O Pedagoginga é uma iniciativa idealizada por estudantes da rede pública e
+        moradores da periferia do Distrito
+        Federal. Desde 2019, ofertamos o nosso Intensivão Pré-enem, impactando de lá pra cá cerca de 287 jovens e
+        adultos que passaram pelo Cursinho através de aulões, oficinas e apoio estudantil.
+        Atualmente contamos com uma equipe de mais de 100 voluntários, com uma organização toda pensada para oferecer o
+        melhor em educação de qualidade, incentivo e estrutura para os nossos estudantes.
+      </p>
     </section>
+
+    <script>
+      function mostrarTexto() {
+        let texto = document.getElementById("texto");
+        if (texto.style.display === "none") {
+          texto.style.display = "block";
+        } else {
+          texto.style.display = "none";
+        }
+      }
+    </script>
 
     <section id="Áreas de atuação">
       <h2>Áreas de atuação</h2>
@@ -31,9 +67,21 @@ Atualmente contamos com uma equipe de mais de 100 voluntários, com uma organiza
 
     <section id="contato">
       <h2>Contato</h2>
-      <p>Endereço e telefone</p>
-      <a href="https://www.pedagoginga.org/">Visite o site do pedagoginga</a>
+      <input type="text" id="nome" placeholder="Digite seu nome">
+      <button onclick="enviar()">Enviar</button>
     </section>
+
+    <script>
+      function enviar() {
+        const nome = document.getElementById("nome").value;
+        if (nome === "") {
+          alert("Por favor, digite seu nome!");
+        } else {
+          alert("Obrigado pelo contato, " + nome + "!");
+        }
+      }
+    </script>
+    
   </main>
 
   <footer>
@@ -41,4 +89,5 @@ Atualmente contamos com uma equipe de mais de 100 voluntários, com uma organiza
   </footer>
 
 </body>
+
 </html>
