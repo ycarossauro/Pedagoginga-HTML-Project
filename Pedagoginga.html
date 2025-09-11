@@ -67,9 +67,39 @@
 
     <section id="contato">
       <h2>Contato</h2>
-      <input type="text" id="nome" placeholder="Digite seu nome">
-      <button onclick="enviar()">Enviar</button>
+      <form id="formContato">
+        <label for="telefone">Telefone:</label><br>
+        <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999"><br><br>
+
+        <label for="email">E-mail:</label><br>
+        <input type="email" id="email" name="email" placeholder="exemplo@dominio.com"><br><br>
+
+        <button type="submit">Enviar</button>
+      </form>
+
+      <p id="mensagem"></p>
     </section>
+
+    <script>
+      const form = document.getElementById("formContato");
+      const message = document.getElementById("mensagem");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const telefone = document.getElementById("telefone").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (telefone === "" || email === "") {
+          message.textContent = "⚠️ Por favor, preencha todos os campos!";
+          message.style.color = "red";
+        } else {
+          message.textContent = "✅ Obrigado! Seus dados foram enviados.";
+          message.style.color = "green";
+          form.reset();
+        }
+      });
+    </script>
 
     <script>
       function enviar() {
@@ -81,7 +111,7 @@
         }
       }
     </script>
-    
+
   </main>
 
   <footer>
